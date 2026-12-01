@@ -27,8 +27,25 @@ Each bag type has its own calendar and delivery details, which you can add to yo
 | Price | The confirmed delivery total in NZD |
 | Meal changes deadline | When you need to finish choosing your meals |
 | Promotions | Free extras |
+| Promotions to-do list | Applied promotions, unused promo reminders, and conditional cancellation offers |
 
 Tracking number, delivery price, and promotional items appear in the device's **Diagnostic** section.
+
+## Promotions to-do list
+
+Open **To-do lists → My Food Bag promotions** to review promotions returned by your account.
+Applied promotion items identify the delivery and discount label. Unused promo reminders
+identify deliveries to review before skipping. Cancellation offer descriptions include
+the offer, relevant cancellation reasons, acceptance steps, and any returned promotion code.
+Offers remain conditional until My Food Bag confirms eligibility and terms.
+
+You can check off, rename, edit descriptions, or delete these generated reminders. Those
+changes are stored locally in Home Assistant and survive restarts. Checking off an item
+does not redeem a promotion, skip a delivery, or cancel your subscription; make account
+changes in My Food Bag. Deleted items stay dismissed when the same offer is refreshed.
+New offers appear automatically, and items disappear when the API stops returning them
+or their associated deliveries have passed. The list refreshes every 30 minutes and may
+include reminders for skipped deliveries. It does not infer promotion expiry dates.
 
 ## How deliveries are shown
 

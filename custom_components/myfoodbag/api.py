@@ -111,9 +111,24 @@ class Client:
             await self.login()
 
     async def get(self, path, params=None, optional=False):
+        return await self._request(path, params=params, optional=optional)
+
+    async def get_messages(self, subscriptions):
+        """Read account messages; this POST endpoint does not change orders."""
+        weeks = sorted({(str(subscription["subscriptionNumber"]), str(order["deliveryWeek"]))
+                        for subscription in subscriptions
+                        if subscription.get("subscriptionNumber")
+                        for order in subscription.get("orders", []) if order.get("deliveryWeek")})
+        return await self._request("/customer/messages/all", payload={
+            "subscriptionWeeks": [{"subscriptionNumber": number, "wWeek": week}
+                                  for number, week in weeks]})
+
+    async def _request(self, path, params=None, optional=False, payload=None):
         for attempt in range(2):
             await self.authenticate()
-            async with self.session.get(API + path, params=params,
+            request = self.session.get if payload is None else self.session.post
+            body = {} if payload is None else {"json": payload}
+            async with request(API + path, params=params, **body,
                                         headers={"Authorization": "Bearer " + self.access_token,
                                                  "ocp-apim-subscription-key": SUBSCRIPTION_KEY,
                                                  "x-mfb-platform": "ios",

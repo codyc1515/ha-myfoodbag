@@ -8,7 +8,7 @@ from .const import DOMAIN
 from .api import Client
 from .coordinator import Coordinator
 
-PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.BINARY_SENSOR]
+PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.BINARY_SENSOR, Platform.TODO]
 
 
 async def async_setup_entry(hass, entry):
@@ -36,3 +36,10 @@ async def async_setup_entry(hass, entry):
 
 async def async_unload_entry(hass, entry):
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass, entry):
+    """Remove local promotion check-offs when the account is removed."""
+    from homeassistant.helpers.storage import Store
+
+    await Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.promotions").async_remove()

@@ -114,3 +114,19 @@ async def test_api_compatibility_headers():
     assert headers['User-Agent'].startswith('MyFoodBag/')
     from mfb.const import SUBSCRIPTION_KEY
     assert headers['ocp-apim-subscription-key'] == SUBSCRIPTION_KEY
+
+
+@pytest.mark.asyncio
+async def test_messages_read_post_retries_auth_and_deduplicates_weeks():
+    s = Session(Response(401, {}), Response(200, {'cancelSubscription': [], 'deliveryActions': []}))
+    c = Client(s, '', '')
+    async def auth(): c.access_token = 'dummy'
+    c.authenticate = auth
+    subscriptions = [{'subscriptionNumber': 'TEST', 'orders': [
+        {'deliveryWeek': 'W2030-01-06'}, {'deliveryWeek': 'W2030-01-06'}, {}]}]
+    assert await c.get_messages(subscriptions) == {'cancelSubscription': [], 'deliveryActions': []}
+    assert len(s.calls) == 2
+    for args, kwargs in s.calls:
+        assert args[0].endswith('/customer/messages/all')
+        assert kwargs['json'] == {'subscriptionWeeks': [
+            {'subscriptionNumber': 'TEST', 'wWeek': 'W2030-01-06'}]}
