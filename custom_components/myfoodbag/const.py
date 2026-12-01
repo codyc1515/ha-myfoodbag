@@ -9,4 +9,4 @@ REDIRECT = "msauth.nz.co.myfoodbag://auth"
 SCOPE = "openid profile offline_access https://myfoodbagidentity.onmicrosoft.com/cba552dd-b7a8-4b7d-91f5-10af6afdca80/MFB-MobileAPI"
 
 # API gateway key; account access also requires OAuth authentication.
-SUBSCRIPTION_KEY = '426e2c76-e90c-4b74-b53b-3bbc5b21b22d'
+SUBSCRIPTION_KEY = 'd614a00b-2d24-4532-9cd1-ff3c59807af3'

@@ -110,7 +110,7 @@ async def test_api_compatibility_headers():
     c.expires = time.monotonic() + 999
     await c.get('/customer/profile/me')
     headers = s.calls[0][1]['headers']
-    assert headers['x-mfb-app-version'] == '8.9.0'
+    assert headers['x-mfb-app-version'] == '9.0.1'
     assert headers['User-Agent'].startswith('MyFoodBag/')
     from mfb.const import SUBSCRIPTION_KEY
     assert headers['ocp-apim-subscription-key'] == SUBSCRIPTION_KEY

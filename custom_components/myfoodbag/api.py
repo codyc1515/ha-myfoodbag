@@ -117,9 +117,9 @@ class Client:
                                         headers={"Authorization": "Bearer " + self.access_token,
                                                  "ocp-apim-subscription-key": SUBSCRIPTION_KEY,
                                                  "x-mfb-platform": "ios",
-                                                 "x-mfb-app-version": "8.9.0",
+                                                 "x-mfb-app-version": "9.0.1",
                                                  "Accept": "application/json",
-                                                 "User-Agent": "MyFoodBag/211 CFNetwork/3860.700.1 Darwin/25.6.0"},
+                                                 "User-Agent": "MyFoodBag/226 CFNetwork/3896.200.61 Darwin/27.2.0"},
                                         timeout=aiohttp.ClientTimeout(total=30)) as response:
                 if response.status == 401:
                     self.expires = 0
